@@ -17,19 +17,9 @@ ArcGIS Online, plus web previews with all metadata removed.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  P[(Field photos<br/>JPEG with GPS EXIF)] --> B[build.py<br/>Python, Pillow]
-  C[courses.json<br/>terms_de_en.json] --> B
-  B -->|Germany: ArcGIS REST identify| BGR[BGR GÜK250]
-  B -->|Sweden: WMS GetFeatureInfo| SGU[SGU bedrock]
-  B --> PV[WebP previews<br/>EXIF removed]
-  B --> GJ[photos.geojson<br/>one point per photo]
-  PV -->|gcloud storage cp| GCS[(Google Cloud Storage<br/>morgado-geo-photos)]
-  GJ -->|hosted feature layer| AGO[ArcGIS Online<br/>web map, Arcade pop-ups]
-  GCS -->|img_url, thumb_url| AGO
-  AGO --> WEB([morgado.tech<br/>and the web map])
-```
+![Field photos × geology pipeline](docs/architecture.webp)
+
+<sub>Deutsche Version: [docs/architecture-de.webp](docs/architecture-de.webp)</sub>
 
 1. **Read GPS from EXIF.** Latitude, longitude, altitude and capture date come
    straight from each JPEG (Pillow).
